@@ -9,7 +9,7 @@ namespace CipherLink.Protocol
         {
             var json = JsonSerializer.SerializeToUtf8Bytes(header, HeaderSerializer.Options);
             if (json.Length > FrameFormat.MaxHeaderSize)
-                throw new InvalidDataException("Header to large");
+                throw new InvalidDataException("Header too large");
 
             var prefix = new byte[FrameFormat.PrefixSize];
             FrameFormat.Magic.CopyTo(prefix);
@@ -18,6 +18,17 @@ namespace CipherLink.Protocol
 
             await stream.WriteAsync(prefix, ct);
             await stream.WriteAsync(json, ct);
+        }
+
+        public static async Task WriteHashAsync(Stream stream, ReadOnlyMemory<byte> hash, CancellationToken ct = default)
+        {
+            if (hash.Length == 0 || hash.Length > FrameFormat.MaxHashSize)
+                throw new ArgumentException("Invalid hash length", nameof(hash));
+
+            var buffer = new byte[1 + hash.Length];
+            buffer[0] = (byte)hash.Length;
+            hash.Span.CopyTo(buffer.AsSpan(1));
+            await stream.WriteAsync(buffer, ct);
         }
     }
 }

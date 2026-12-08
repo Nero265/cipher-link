@@ -6,5 +6,6 @@
         public const byte Version = 1;
         public const int PrefixSize = 9;
         public const int MaxHeaderSize = 64 * 1024;
+        public const int MaxHashSize = 64;
     }
 }

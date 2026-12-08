@@ -26,5 +26,19 @@ namespace CipherLink.Protocol
             return JsonSerializer.Deserialize<MessageHeader>(json, HeaderSerializer.Options)
                 ?? throw new InvalidDataException("Empty header");
         }
+
+        public static async Task<byte[]> ReadHashAsync(Stream stream, CancellationToken ct = default)
+        {
+            var lenBuf = new byte[1];
+            await stream.ReadExactlyAsync(lenBuf, ct);
+
+            int len = lenBuf[0];
+            if (len == 0 || len > FrameFormat.MaxHashSize)
+                throw new InvalidDataException("Invalid hash length");
+
+            var hash = new byte[len];
+            await stream.ReadExactlyAsync(hash, ct);
+            return hash;
+        }
     }
 }
