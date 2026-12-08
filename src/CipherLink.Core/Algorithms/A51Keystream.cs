@@ -1,7 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Numerics;
-using System.Text;
+﻿using System.Numerics;
 
 namespace CipherLink.Core.Algorithms
 {
@@ -14,9 +11,9 @@ namespace CipherLink.Core.Algorithms
     {
         #region Register masks
 
-        private const uint R1Mask = 0x07FFFF; //19
-        private const uint R2Mask = 0x03FFFF; // 22
-        private const uint R3Mask = 0x7FFFF; // 23
+        private const uint R1Mask = 0x07FFFF; // 19 bits
+        private const uint R2Mask = 0x3FFFFF; // 22 bits
+        private const uint R3Mask = 0x7FFFFF; // 23 bits
 
         #endregion
 
