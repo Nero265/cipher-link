@@ -1,4 +1,4 @@
-﻿using CipherLink.Core.Algorithms;
+﻿using CipherLink.Core.Algorithms.StreamCiphers;
 
 namespace CipherLink.Tests.Core;
 

@@ -1,6 +1,6 @@
 ﻿using System.Numerics;
 
-namespace CipherLink.Core.Algorithms
+namespace CipherLink.Core.Algorithms.StreamCiphers
 {
     /// <summary>
     /// Port of the Briceno/Goldberg/Wagner pedagogical A5/1 implementation
