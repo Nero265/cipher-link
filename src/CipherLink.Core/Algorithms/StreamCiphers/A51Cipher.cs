@@ -50,7 +50,7 @@ namespace CipherLink.Core.Algorithms.StreamCiphers
             ArgumentNullException.ThrowIfNull(iv);
             if (iv.Length != IvSize)
                 throw new ArgumentException($"A5/1 IV must be {IvSize} bytes.", nameof(iv));
-            return (uint)(iv[0] | (iv[1] << 8) | (iv[2] << 16)) & MaxFrame;
+            return (uint)((iv[0] << 16) | (iv[1] << 8) | iv[2]) & MaxFrame;
         }
     }
 }
