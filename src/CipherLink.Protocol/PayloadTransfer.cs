@@ -36,12 +36,12 @@ namespace CipherLink.Protocol
                 {
                     // never read past the payload: the hash of this frame comes next
                     int wanted = (int)Math.Min(buffer.Length, length - done);
-                    int read = await source.ReadAsync(buffer.AsMemory(0, wanted), ct);
+                    int read = await source.ReadAsync(buffer.AsMemory(0, wanted), ct).ConfigureAwait(false);
                     if (read == 0)
                         throw new EndOfStreamException($"Payload ended after {done} of {length} bytes.");
 
                     hash.Update(buffer.AsSpan(0, read));
-                    await destination.WriteAsync(buffer.AsMemory(0, read), ct);
+                    await destination.WriteAsync(buffer.AsMemory(0, read), ct).ConfigureAwait(false);
 
                     done += read;
                     progress?.Report(done);

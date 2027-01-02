@@ -152,6 +152,7 @@ namespace CipherLink.Core.Algorithms.Hashing
                 _h[i] ^= v[i] ^ v[i + 8];
         }
 
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
         private static void G(Span<uint> v, ReadOnlySpan<uint> m, byte[] s, int i,
                               int a, int b, int c, int d)
         {

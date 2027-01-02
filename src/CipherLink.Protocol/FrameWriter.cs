@@ -16,8 +16,8 @@ namespace CipherLink.Protocol
             prefix[4] = FrameFormat.Version;
             BinaryPrimitives.WriteUInt32BigEndian(prefix.AsSpan(5), (uint)json.Length);
 
-            await stream.WriteAsync(prefix, ct);
-            await stream.WriteAsync(json, ct);
+            await stream.WriteAsync(prefix, ct).ConfigureAwait(false);
+            await stream.WriteAsync(json, ct).ConfigureAwait(false);
         }
 
         public static async Task WriteHashAsync(Stream stream, ReadOnlyMemory<byte> hash, CancellationToken ct = default)
@@ -28,7 +28,7 @@ namespace CipherLink.Protocol
             var buffer = new byte[1 + hash.Length];
             buffer[0] = (byte)hash.Length;
             hash.Span.CopyTo(buffer.AsSpan(1));
-            await stream.WriteAsync(buffer, ct);
+            await stream.WriteAsync(buffer, ct).ConfigureAwait(false);
         }
     }
 }
