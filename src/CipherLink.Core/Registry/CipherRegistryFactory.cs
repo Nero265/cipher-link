@@ -15,12 +15,14 @@ namespace CipherLink.Core.Registry
             registry.Register(new CipherDescriptor(
                 "A5/1",
                 A51Cipher.KeySize,
+                KeyOffset: 16,
                 A51Cipher.IvSize,
                 (key, iv) => new StreamCipherAdapter(new A51Cipher(key, iv))));
 
             registry.Register(new CipherDescriptor(
                 "XTEA-OFB",
                 XteaCipher.KeySize,
+                KeyOffset: 0,
                 XteaCipher.BlockBytes,
                 (key, iv) => new BlockModeAdapter(new OfbMode(new XteaCipher(key), iv))));
 

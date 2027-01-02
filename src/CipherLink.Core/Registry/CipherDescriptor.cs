@@ -7,7 +7,8 @@ namespace CipherLink.Core.Registry
 {
     public sealed record CipherDescriptor(
         string Name,
-        int keySize, //kolko bajtova
-        int IvSize, // 0 ako sifra ne koristi IV
+        int KeySize,
+        int KeyOffset, // od kog bajta u K pocinje kljuc
+        int IvSize,
         Func<byte[], byte[], ICipher> Create); // par (key, iv) => cipher
 }
