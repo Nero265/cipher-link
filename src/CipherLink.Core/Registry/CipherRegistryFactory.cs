@@ -1,5 +1,7 @@
 ﻿using CipherLink.Core.Adapters;
 using CipherLink.Core.Algorithms;
+using CipherLink.Core.Algorithms.BlockCiphers;
+using CipherLink.Core.Algorithms.Modes;
 using CipherLink.Core.Algorithms.StreamCiphers;
 
 namespace CipherLink.Core.Registry
@@ -16,7 +18,11 @@ namespace CipherLink.Core.Registry
                 A51Cipher.IvSize,
                 (key, iv) => new StreamCipherAdapter(new A51Cipher(key, iv))));
 
-            // XTEA + OFB, BLAKE ... kasnije
+            registry.Register(new CipherDescriptor(
+                "XTEA-OFB",
+                XteaCipher.KeySize,
+                XteaCipher.BlockBytes,
+                (key, iv) => new BlockModeAdapter(new OfbMode(new XteaCipher(key), iv))));
 
             return registry;
         }

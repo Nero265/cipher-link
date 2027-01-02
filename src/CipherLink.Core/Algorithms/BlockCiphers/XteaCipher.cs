@@ -11,6 +11,7 @@ namespace CipherLink.Core.Algorithms.BlockCiphers
     public sealed class XteaCipher : IBlockCipher
     {
         public const int KeySize = 16;
+        public const int BlockBytes = 8;
         private const int Cycles = 32;
         private const uint Delta = 0x9E3779B9;
 
@@ -26,7 +27,7 @@ namespace CipherLink.Core.Algorithms.BlockCiphers
                 _key[i] = BinaryPrimitives.ReadUInt32BigEndian(key.AsSpan(i * 4));
         }
 
-        public int BlockSize => 8;
+        public int BlockSize => BlockBytes;
 
         // Kljuc ima 4 reci, sa indeksima 0..3
         // & 3 zadrzava poseldnja dva bita broja, i dobijemo neka od ta cetiri indeksa
