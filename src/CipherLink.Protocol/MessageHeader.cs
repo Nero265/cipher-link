@@ -1,10 +1,12 @@
-﻿namespace CipherLink.Protocol
+﻿using System.Text.Json.Serialization;
+
+namespace CipherLink.Protocol
 {
     public sealed record MessageHeader(
-        MessageType Type,
+        [property: JsonRequired] MessageType Type,
         string Sender,
-        DateTimeOffset Timestamp,
-        long EncryptedSize,
+        [property: JsonRequired] DateTimeOffset Timestamp,
+        [property: JsonRequired] long EncryptedSize,
         string? Algorithm = null,
         string? FileName = null,
         string? Iv = null,

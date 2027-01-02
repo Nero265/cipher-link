@@ -23,12 +23,22 @@ namespace CipherLink.Protocol
             var json = new byte[len];
             await stream.ReadExactlyAsync(json, ct).ConfigureAwait(false);
 
-            var header = JsonSerializer.Deserialize<MessageHeader>(json, HeaderSerializer.Options)
-                ?? throw new InvalidDataException("Empty header");
-            if (header.EncryptedSize < 0)
-                throw new InvalidDataException("Negative payload size");
-
+            MessageHeader header = Parse(json);
+            HeaderValidator.Validate(header);
             return header;
+        }
+
+        private static MessageHeader Parse(byte[] json)
+        {
+            try
+            {
+                return JsonSerializer.Deserialize<MessageHeader>(json, HeaderSerializer.Options)
+                    ?? throw new InvalidDataException("Empty header");
+            }
+            catch (JsonException e)
+            {
+                throw new InvalidDataException("Malformed header", e);
+            }
         }
 
         public static async Task<byte[]> ReadHashAsync(Stream stream, CancellationToken ct = default)

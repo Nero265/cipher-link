@@ -11,7 +11,7 @@ namespace CipherLink.Tests.Network
         private static FrameConnection Create(Stream stream) => new(stream, () => new Blake256());
 
         private static MessageHeader Header(int size) =>
-            new(MessageType.Text, "Nenad", DateTimeOffset.UtcNow, size);
+    new(MessageType.Text, "Nenad", DateTimeOffset.UtcNow, size, "XTEA-OFB", Iv: "AAECAwQFBgc=");
 
         [Fact]
         public async Task SendThenReceive_ReturnsSameFrames()

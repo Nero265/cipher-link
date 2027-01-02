@@ -10,6 +10,7 @@ namespace CipherLink.Core.Algorithms.Hashing
     /// </summary>
     public sealed class Blake256 : IHashFunction
     {
+        public const string AlgorithmName = "BLAKE-256";
         private const int BlockBytes = 64;
         private const int DigestBytes = 32;
         private const int Rounds = 14;
@@ -54,7 +55,7 @@ namespace CipherLink.Core.Algorithms.Hashing
 
         public Blake256() => Reset();
 
-        public string Name => "BLAKE-256";
+        public string Name => AlgorithmName;
         public int HashSize => DigestBytes;
 
         public void Update(ReadOnlySpan<byte> data)
